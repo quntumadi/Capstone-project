@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - Smart Expense Tracker</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4><i class="fas fa-wallet me-2"></i>Smart Expense</h4>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="index.html">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="add-expense.html">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Expense</span>
+                </a>
+            </li>
+            <li>
+                <a href="expenses.html">
+                    <i class="fas fa-list"></i>
+                    <span>Expenses</span>
+                </a>
+            </li>
+            <li>
+                <a href="reports.html">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li>
+                <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-link sidebar-toggle d-lg-none" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="mb-0">Add New Expense</h2>
+                </div>
+                <div class="theme-toggle">
+                    <span class="me-2">Dark Mode</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="themeToggle">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Add Expense Content -->
+        <div class="container-fluid p-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Quick Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="glass-card stats-card">
+                                <div class="card-body text-center">
+                                    <h4 class="stats-number" id="monthlySpent">₹8,450</h4>
+                                    <p class="stats-label">This Month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="glass-card stats-card">
+                                <div class="card-body text-center">
+                                    <h4 class="stats-number" id="todaySpent">₹320</h4>
+                                    <p class="stats-label">Today</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="glass-card stats-card">
+                                <div class="card-body text-center">
+                                    <h4 class="stats-number" id="budgetLeft">₹6,550</h4>
+                                    <p class="stats-label">Budget Left</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Expense Form -->
+                    <div class="glass-card">
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-4">
+                                <i class="fas fa-plus-circle me-2"></i>Add New Expense
+                            </h5>
+                            
+                            <form id="expenseForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expenseCategory" class="form-label">Category</label>
+                                        <select class="form-select" id="expenseCategory" required>
+                                            <option value="">Select Category</option>
+                                            <option value="Food">🍽️ Food</option>
+                                            <option value="Travel">🚗 Travel</option>
+                                            <option value="Rent">🏠 Rent</option>
+                                            <option value="Shopping">🛍️ Shopping</option>
+                                            <option value="Entertainment">🎬 Entertainment</option>
+                                            <option value="Healthcare">⚕️ Healthcare</option>
+                                            <option value="Education">📚 Education</option>
+                                            <option value="Utilities">💡 Utilities</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expenseAmount" class="form-label">Amount</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="expenseAmount" 
+                                                   placeholder="0.00" step="0.01" min="0" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expenseDate" class="form-label">Date</label>
+                                        <input type="date" class="form-control" id="expenseDate" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expenseTime" class="form-label">Time (Optional)</label>
+                                        <input type="time" class="form-control" id="expenseTime">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="expenseNote" class="form-label">Note (Optional)</label>
+                                    <textarea class="form-control" id="expenseNote" rows="3" 
+                                              placeholder="Add a note about this expense..."></textarea>
+                                </div>
+                                
+                                <div class="d-flex gap-3">
+                                    <button type="submit" class="btn btn-primary gradient-btn flex-fill">
+                                        <i class="fas fa-save me-2"></i>Save Expense
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" id="clearForm">
+                                        <i class="fas fa-times me-2"></i>Clear
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Quick Add Buttons -->
+                    <div class="glass-card mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">Quick Add</h6>
+                            <div class="row g-2">
+                                <div class="col-6 col-md-3">
+                                    <button class="btn btn-outline-primary w-100 quick-add-btn" 
+                                            data-category="Food" data-amount="200">
+                                        🍽️ Lunch<br><small>₹200</small>
+                                    </button>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <button class="btn btn-outline-primary w-100 quick-add-btn" 
+                                            data-category="Travel" data-amount="50">
+                                        🚌 Bus Fare<br><small>₹50</small>
+                                    </button>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <button class="btn btn-outline-primary w-100 quick-add-btn" 
+                                            data-category="Food" data-amount="150">
+                                        ☕ Coffee<br><small>₹150</small>
+                                    </button>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <button class="btn btn-outline-primary w-100 quick-add-btn" 
+                                            data-category="Travel" data-amount="300">
+                                        🚗 Taxi<br><small>₹300</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Expenses -->
+                    <div class="glass-card mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">Recent Expenses</h6>
+                            <div id="recentExpenses">
+                                <!-- Recent expenses will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal text-center">
+                <div class="modal-body p-4">
+                    <div class="success-animation mb-3">
+                        <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                            <circle class="success-checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                            <path class="success-checkmark__check" fill="none" d="m14.1 27.2l7.1 7.2 16.7-16.8"/>
+                        </svg>
+                    </div>
+                    <h5>Expense Added Successfully!</h5>
+                    <p class="text-muted">Your expense has been recorded.</p>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button type="button" class="btn btn-primary gradient-btn" data-bs-dismiss="modal">
+                            Add Another
+                        </button>
+                        <a href="expenses.html" class="btn btn-outline-primary">
+                            View All Expenses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="successToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Expense added successfully!
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+    <script src="add-expense.js"></script>
+</body>
+</html>
